@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会议与活动摄影实战指南 | 完整工作流程版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Noto Sans SC', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdf4 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.15); }
+        .timeline-item { position: relative; padding-left: 2rem; border-left: 2px solid #e2e8f0; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -6px; top: 0;
+            width: 10px; height: 10px; border-radius: 50%; background: #0ea5e9;
+        }
+        .timeline-item:last-child { border-left: 2px solid transparent; }
+        .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+        .shot-type-card { background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(240,249,255,0.8) 100%); }
+        .urgent-badge { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    </style>
+<base target="_blank">
+</head>
+<body class="gradient-bg min-h-screen text-slate-700">
+    <div class="scroll-indicator" id="scrollBar"></div>
+
+    <!-- Header -->
+    <header class="relative overflow-hidden pt-16 pb-12 px-4">
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-sky-300 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+        </div>
+
+        <div class="relative max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 backdrop-blur-sm border border-sky-100 text-sky-600 text-sm font-medium mb-6">
+                <i class="fas fa-camera"></i>
+                <span>完整工作流程版</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-800 mb-6">
+                会议与活动摄影<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-orange-500">实战完全指南</span>
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-8">
+                从前期准备到后期交付的标准化工作流程，涵盖设备、光线、构图、流程控制与应急处理
+            </p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex overflow-x-auto gap-2 py-3">
+                <button onclick="scrollToSection('prep')" class="px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap hover:bg-sky-50 text-slate-600 transition-colors">
+                    <i class="fas fa-clipboard-list mr-2"></i>前期准备
+                </button>
+                <button onclick="scrollToSection('workflow')" class="px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap hover:bg-sky-50 text-slate-600 transition-colors">
+                    <i class="fas fa-stream mr-2"></i>拍摄流程
+                </button>
+                <button onclick="scrollToSection('shots')" class="px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap hover:bg-sky-50 text-slate-600 transition-colors">
+                    <i class="fas fa-images mr-2"></i>景别与构图
+                </button>
+                <button onclick="scrollToSection('light')" class="px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap hover:bg-sky-50 text-slate-600 transition-colors">
+                    <i class="fas fa-lightbulb mr-2"></i>光线应对
+                </button>
+                <button onclick="scrollToSection('people')" class="px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap hover:bg-sky-50 text-slate-600 transition-colors">
+                    <i class="fas fa-user mr-2"></i>人物拍摄
+                </button>
+                <button onclick="scrollToSection('delivery')" class="px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap hover:bg-sky-50 text-slate-600 transition-colors">
+                    <i class="fas fa-upload mr-2"></i>后期交付
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 pb-20 space-y-16 mt-8">
+
+        <!-- Section 1: Preparation -->
+        <section id="prep" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white">
+                    <i class="fas fa-clipboard-list text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">前期准备（决定性环节）</h2>
+                    <p class="text-slate-500 text-sm">提前1小时到场是铁律</p>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Communication -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 card-hover">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fas fa-comments text-emerald-500"></i>
+                        信息收集（提前1天）
+                    </h3>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-emerald-500 mt-1"></i>
+                            <span>索要详细流程表，标注<strong>重磅环节</strong>（入场、签约、颁奖）时间点</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-emerald-500 mt-1"></i>
+                            <span>确认VIP名单与座位图，了解谁<strong>不能</strong>被拍摄</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-emerald-500 mt-1"></i>
+                            <span>确认交付时间：新闻类需2小时内出预览，普通24小时内</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-emerald-500 mt-1"></i>
+                            <span>勘场要点：光线测试、机位选择（主席台45°侧前方最佳）</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Equipment -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 card-hover">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fas fa-toolbox text-blue-500"></i>
+                        设备配置（双备份原则）
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">机身</div>
+                            <p class="text-slate-600">全画幅，高感ISO 3200可用，双卡槽必开<strong>双备份</strong>存储</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">镜头组合</div>
+                            <p class="text-slate-600">16-35mm（全景/合影）+ 24-70mm（主力）+ 70-200mm（特写）</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">闪光与补光</div>
+                            <p class="text-slate-600">机顶闪+柔光罩，支持跳闪；便携LED补光灯（弱光备用）</p>
+                        </div>
+                        <div class="p-3 bg-red-50 rounded-lg border border-red-100">
+                            <div class="font-semibold text-red-800 mb-1">冗余备份（保命）</div>
+                            <p class="text-red-700">双电池+双存储卡+备用相机（或手机专业模式应急）</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checklist -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-6 text-white">
+                    <h3 class="font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-check-double text-yellow-400"></i>
+                        出发前检查清单
+                    </h3>
+                    <div class="space-y-2 text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer hover:bg-white/10 p-2 rounded transition-colors">
+                            <input type="checkbox" class="rounded text-yellow-400 focus:ring-yellow-400 bg-white/20 border-white/40">
+                            <span>电池×3（满电）+ 充电器</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:bg-white/10 p-2 rounded transition-colors">
+                            <input type="checkbox" class="rounded text-yellow-400 focus:ring-yellow-400 bg-white/20 border-white/40">
+                            <span>存储卡×2（已格式化）</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:bg-white/10 p-2 rounded transition-colors">
+                            <input type="checkbox" class="rounded text-yellow-400 focus:ring-yellow-400 bg-white/20 border-white/40">
+                            <span>镜头清洁（气吹+镜头笔）</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:bg-white/10 p-2 rounded transition-colors">
+                            <input type="checkbox" class="rounded text-yellow-400 focus:ring-yellow-400 bg-white/20 border-white/40">
+                            <span>闪光灯+柔光罩测试</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:bg-white/10 p-2 rounded transition-colors">
+                            <input type="checkbox" class="rounded text-yellow-400 focus:ring-yellow-400 bg-white/20 border-white/40">
+                            <span>流程表打印/手机存档</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:bg-white/10 p-2 rounded transition-colors">
+                            <input type="checkbox" class="rounded text-yellow-400 focus:ring-yellow-400 bg-white/20 border-white/40">
+                            <span>胸卡/身份证（出入凭证）</span>
+                        </label>
+                    </div>
+                    <div class="mt-4 p-3 bg-white/10 rounded-lg text-xs text-slate-300">
+                        <i class="fas fa-exclamation-triangle text-yellow-400 mr-1"></i>
+                        缺少任一项都可能导致拍摄中断
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Workflow -->
+        <section id="workflow" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white">
+                    <i class="fas fa-stream text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">三阶段拍摄流程</h2>
+                    <p class="text-slate-500 text-sm">会前-会中-会后的标准化作业</p>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Phase 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border-l-4 border-blue-500 card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center flex-shrink-0">
+                            <div class="text-center">
+                                <div class="text-xs text-blue-600 font-bold">T-60</div>
+                                <div class="text-lg font-bold text-blue-700">分</div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-slate-800 text-lg mb-2">会前阶段（到场后至会议开始）</h3>
+                            <div class="grid md:grid-cols-3 gap-4 text-sm">
+                                <div class="space-y-2">
+                                    <div class="font-semibold text-slate-700">空镜素材（必拍）</div>
+                                    <ul class="text-slate-600 space-y-1 text-xs">
+                                        <li>• 会场全景（横幅/背景板完整）</li>
+                                        <li>• 桌椅排列（体现规模）</li>
+                                        <li>• 指示牌/桌签特写</li>
+                                        <li>• 签到台布置</li>
+                                        <li>• 会议资料/礼品袋</li>
+                                    </ul>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="font-semibold text-slate-700">签到环节</div>
+                                    <ul class="text-slate-600 space-y-1 text-xs">
+                                        <li>• 签到台全景（工作人员引导）</li>
+                                        <li>• 来宾签到瞬间（自然状态）</li>
+                                        <li>• VIP嘉宾特写（佩戴胸花时）</li>
+                                        <li>• 交流互动（来宾交谈）</li>
+                                    </ul>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="font-semibold text-slate-700">贵宾室（如有）</div>
+                                    <ul class="text-slate-600 space-y-1 text-xs">
+                                        <li>• 领导间握手交谈</li>
+                                        <li>• 会前准备状态</li>
+                                        <li>• 胸花佩戴特写</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border-l-4 border-orange-500 card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-orange-100 flex items-center justify-center flex-shrink-0">
+                            <div class="text-center">
+                                <div class="text-xs text-orange-600 font-bold">会议</div>
+                                <div class="text-lg font-bold text-orange-700">中</div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-slate-800 text-lg mb-2">会中阶段（核心议程）</h3>
+                            <div class="space-y-4">
+                                <div class="grid md:grid-cols-4 gap-3 text-sm">
+                                    <div class="p-3 bg-orange-50 rounded-lg">
+                                        <div class="font-semibold text-slate-800 mb-2">开场（奠定基调）</div>
+                                        <ul class="text-slate-600 space-y-1 text-xs">
+                                            <li>• 主持人开场（全景+中景）</li>
+                                            <li>• 开场仪式（剪彩/揭牌）</li>
+                                            <li>• 全体起立/奏唱</li>
+                                            <li>• 全场鼓掌全景</li>
+                                        </ul>
+                                    </div>
+                                    <div class="p-3 bg-orange-50 rounded-lg">
+                                        <div class="font-semibold text-slate-800 mb-2">发言（核心记录）</div>
+                                        <ul class="text-slate-600 space-y-1 text-xs">
+                                            <li>• 发言人全景（背景板完整）</li>
+                                            <li>• 中景（上半身+手势）</li>
+                                            <li>• 特写（表情专注）</li>
+                                            <li>• PPT屏幕+发言人同框</li>
+                                        </ul>
+                                    </div>
+                                    <div class="p-3 bg-orange-50 rounded-lg">
+                                        <div class="font-semibold text-slate-800 mb-2">互动（氛围营造）</div>
+                                        <ul class="text-slate-600 space-y-1 text-xs">
+                                            <li>• 提问者举手/站立</li>
+                                            <li>• 小组讨论全景</li>
+                                            <li>• 听众记录笔记</li>
+                                            <li>• 手机拍摄屏幕</li>
+                                        </ul>
+                                    </div>
+                                    <div class="p-3 bg-orange-50 rounded-lg">
+                                        <div class="font-semibold text-slate-800 mb-2">颁奖/签约（高潮）</div>
+                                        <ul class="text-slate-600 space-y-1 text-xs">
+                                            <li>• <strong>连拍模式</strong>（≥8张/秒）</li>
+                                            <li>• 握手瞬间（关键）</li>
+                                            <li>• 奖杯/证书交接</li>
+                                            <li>• 获奖者+颁奖者同框</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                    <div class="flex items-start gap-2 text-xs text-slate-700">
+                                        <i class="fas fa-info-circle text-orange-500 mt-0.5"></i>
+                                        <span>发言拍摄技巧：前半段（开场10分钟内）人物状态最佳，优先完成主要人物特写；避免在讲话中段按快门（易捕捉到半张嘴）</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border-l-4 border-emerald-500 card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-100 flex items-center justify-center flex-shrink-0">
+                            <div class="text-center">
+                                <div class="text-xs text-emerald-600 font-bold">会议</div>
+                                <div class="text-lg font-bold text-emerald-700">后</div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-slate-800 text-lg mb-2">会后阶段（收尾与纪念）</h3>
+                            <div class="grid md:grid-cols-3 gap-4 text-sm">
+                                <div class="space-y-2">
+                                    <div class="font-semibold text-slate-700">集体合影（必拍）</div>
+                                    <ul class="text-slate-600 space-y-1 text-xs">
+                                        <li>• 提前确认站位（领导前排居中）</li>
+                                        <li>• 连拍3-5张（防闭眼）</li>
+                                        <li>• 使用f/8确保景深</li>
+                                        <li>• 背景板完整入镜</li>
+                                    </ul>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="font-semibold text-slate-700">散场花絮</div>
+                                    <ul class="text-slate-600 space-y-1 text-xs">
+                                        <li>• 主持人宣布结束</li>
+                                        <li>• 来宾有序离场</li>
+                                        <li>• 会后交流互动</li>
+                                        <li>• 工作人员整理场地</li>
+                                    </ul>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="font-semibold text-slate-700">空镜补拍</div>
+                                    <ul class="text-slate-600 space-y-1 text-xs">
+                                        <li>• 散会后的会场全景</li>
+                                        <li>• 座椅/遗留资料特写</li>
+                                        <li>• 灯光关闭后的氛围</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Shot Types -->
+        <section id="shots" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white">
+                    <i class="fas fa-images text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">景别组合与构图</h2>
+                    <p class="text-slate-500 text-sm">全景交代环境，中景记录动作，特写捕捉细节</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <!-- Panorama -->
+                <div class="shot-type-card rounded-2xl p-5 border border-slate-200 card-hover">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                            <i class="fas fa-mountain text-purple-600"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800">全景</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">展现会场规模与氛围，人物全身或环境为主</p>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">镜头</span>
+                            <span class="font-mono bg-slate-100 px-2 rounded">16-35mm</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">光圈</span>
+                            <span class="font-mono bg-slate-100 px-2 rounded">f/8</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">应用</span>
+                            <span class="font-medium text-slate-700">会场/合影</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medium -->
+                <div class="shot-type-card rounded-2xl p-5 border border-slate-200 card-hover">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                            <i class="fas fa-user text-blue-600"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800">中景</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">膝盖以上，记录人物动作与肢体语言</p>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">镜头</span>
+                            <span class="font-mono bg-slate-100 px-2 rounded">24-70mm</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">光圈</span>
+                            <span class="font-mono bg-slate-100 px-2 rounded">f/4-f/5.6</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">应用</span>
+                            <span class="font-medium text-slate-700">演讲/互动</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Close-up -->
+                <div class="shot-type-card rounded-2xl p-5 border border-slate-200 card-hover">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
+                            <i class="fas fa-portrait text-orange-600"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800">近景</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">胸部以上，展现面部表情与神态</p>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">镜头</span>
+                            <span class="font-mono bg-slate-100 px-2 rounded">70-200mm</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">光圈</span>
+                            <span class="font-mono bg-slate-100 px-2 rounded">f/2.8-f/4</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">应用</span>
+                            <span class="font-medium text-slate-700">发言/特写</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detail -->
+                <div class="shot-type-card rounded-2xl p-5 border border-slate-200 card-hover">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-pink-100 flex items-center justify-center">
+                            <i class="fas fa-hand-paper text-pink-600"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800">特写</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">肩部以上或局部细节，强调情绪或物件</p>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">镜头</span>
+                            <span class="font-mono bg-slate-100 px-2 rounded">70-200mm/微距</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">光圈</span>
+                            <span class="font-mono bg-slate-100 px-2 rounded">f/2.8</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">应用</span>
+                            <span class="font-medium text-slate-700">奖牌/笔记/手势</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Composition Rules -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                <h3 class="font-bold text-slate-800 mb-4">构图原则</h3>
+                <div class="grid sm:grid-cols-3 gap-4 text-sm">
+                    <div class="p-4 bg-slate-50 rounded-lg">
+                        <div class="font-semibold text-slate-800 mb-2">三分法（最常用）</div>
+                        <p class="text-slate-600">将画面九宫格，主体放在交叉点。发言人头放在左/右上交叉点，视线方向留白。</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg">
+                        <div class="font-semibold text-slate-800 mb-2">对称构图（正式场合）</div>
+                        <p class="text-slate-600">会场全景、主席台拍摄使用，增强庄重感。注意会标完整性，避免歪斜。</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg">
+                        <div class="font-semibold text-slate-800 mb-2">引导线构图（纵深）</div>
+                        <p class="text-slate-600">利用会议桌边缘、过道线条引导视线至主体。适合会场纵深展示。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Lighting -->
+        <section id="light" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-white">
+                    <i class="fas fa-lightbulb text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">复杂光线应对</h2>
+                    <p class="text-slate-500 text-sm">室内、舞台、LED屏的实战解决方案</p>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Indoor Light -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 card-hover">
+                    <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <i class="fas fa-building text-amber-500"></i>
+                        室内会议（混合光源）
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-amber-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">白平衡设置</div>
+                            <p class="text-slate-600">预设"钨丝灯"或手动K值3200-4000K，抵消黄光偏色。</p>
+                        </div>
+                        <div class="p-3 bg-amber-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">曝光策略</div>
+                            <p class="text-slate-600">使用<strong>点测光</strong>对准人脸，避免背景过亮导致人脸欠曝。</p>
+                        </div>
+                        <div class="p-3 bg-amber-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">闪光灯跳闪</div>
+                            <p class="text-slate-600">闪光灯向天花板/墙壁反射，避免直射造成油光和阴影。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage Light -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 card-hover">
+                    <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <i class="fas fa-star text-purple-500"></i>
+                        舞台灯光（高对比）
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-purple-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">测光模式</div>
+                            <p class="text-slate-600">点测光对准人物面部，舞台过曝没关系，必须保住人脸曝光。</p>
+                        </div>
+                        <div class="p-3 bg-purple-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">曝光补偿</div>
+                            <p class="text-slate-600">准备±2EV快速调节，背景亮时+0.7，背景暗时-0.3。</p>
+                        </div>
+                        <div class="p-3 bg-purple-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">禁用自动ISO</div>
+                            <p class="text-slate-600">手动ISO 800-1600，避免灯光变化时ISO乱跳导致噪点失控。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LED Screen -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 card-hover">
+                    <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <i class="fas fa-tv text-blue-500"></i>
+                        LED大屏（频闪/过曝）
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">频闪解决</div>
+                            <p class="text-slate-600">快门速度≥1/60s，或调整快门匹配屏幕刷新率（通常50/60Hz）。</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">屏幕亮度</div>
+                            <p class="text-slate-600">降低屏幕亮度至30-40%，或提高现场人物亮度（补光），缩小光比。</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">色彩调整</div>
+                            <p class="text-slate-600">白平衡偏移B2M1，抵消LED蓝光，保留暖色灯光氛围。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Light Troubleshooting -->
+            <div class="mt-6 bg-gradient-to-r from-slate-800 to-slate-900 rounded-2xl p-6 text-white">
+                <h3 class="font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-first-aid text-red-400"></i>
+                    光线问题急救卡
+                </h3>
+                <div class="grid sm:grid-cols-4 gap-4 text-sm">
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-3">
+                        <div class="text-yellow-400 font-bold mb-1">人脸太黑？</div>
+                        <p class="text-slate-300 text-xs">点测光对准人脸，或+0.7曝光补偿，或开启闪光灯补光。</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-3">
+                        <div class="text-yellow-400 font-bold mb-1">肤色偏黄？</div>
+                        <p class="text-slate-300 text-xs">白平衡调至"钨丝灯"，或手动降低色温K值。</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-3">
+                        <div class="text-yellow-400 font-bold mb-1">屏幕条纹？</div>
+                        <p class="text-slate-300 text-xs">提高快门至1/100s以上，或降低ISO减少频闪。</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-3">
+                        <div class="text-yellow-400 font-bold mb-1">逆光剪影？</div>
+                        <p class="text-slate-300 text-xs">强制开启闪光灯补光，或曝光补偿+1.0。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: People Photography (Balanced) -->
+        <section id="people" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-white">
+                    <i class="fas fa-user-circle text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">人物拍摄要点</h2>
+                    <p class="text-slate-500 text-sm">表情体态控制与避免失误</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Key Points -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 card-hover">
+                    <h3 class="font-bold text-slate-800 mb-4">基础原则</h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 text-rose-600 font-bold">1</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800">快门时机</h4>
+                                <p class="text-slate-600 mt-1">避免讲话中段拍摄（易半张嘴）。选择换气停顿、抬头看PPT、句子结尾时。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 text-rose-600 font-bold">2</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800">连拍保险</h4>
+                                <p class="text-slate-600 mt-1">重要人物采用"预-抓-补"3张连拍，确保至少有一张睁眼、闭嘴、表情自然。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 text-rose-600 font-bold">3</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800">体态提醒</h4>
+                                <p class="text-slate-600 mt-1">提醒"头顶向上延伸"（防驼背）、"肩膀下沉"（防耸肩），不指挥"放松"（反而紧张）。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 text-rose-600 font-bold">4</div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800">眼神方向</h4>
+                                <p class="text-slate-600 mt-1">看镜头时看上方1cm（显得有神），不看镜头时看远方实物（避免眼珠乱转）。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avoid List -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 card-hover">
+                    <h3 class="font-bold text-slate-800 mb-4 text-red-600 flex items-center gap-2">
+                        <i class="fas fa-ban"></i>
+                        必须删除的废片类型
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 p-3 bg-red-50 rounded-lg border-l-4 border-red-400">
+                            <i class="fas fa-eye-slash text-red-500 mt-1"></i>
+                            <div class="text-sm">
+                                <div class="font-semibold text-slate-800">闭眼/半睁眼</div>
+                                <p class="text-slate-600">快门时机不当或连拍不足导致</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-red-50 rounded-lg border-l-4 border-red-400">
+                            <i class="fas fa-meh text-red-500 mt-1"></i>
+                            <div class="text-sm">
+                                <div class="font-semibold text-slate-800">半张嘴/说话中</div>
+                                <p class="text-slate-600">显得不专注，正式场合忌讳</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-red-50 rounded-lg border-l-4 border-red-400">
+                            <i class="fas fa-tired text-red-500 mt-1"></i>
+                            <div class="text-sm">
+                                <div class="font-semibold text-slate-800">打哈欠/揉眼</div>
+                                <p class="text-slate-600">疲劳状态下的负面表情，严禁发布</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-red-50 rounded-lg border-l-4 border-red-400">
+                            <i class="fas fa-mobile-alt text-red-500 mt-1"></i>
+                            <div class="text-sm">
+                                <div class="font-semibold text-slate-800">低头看手机</div>
+                                <p class="text-slate-600">正式场合显得不专注，对外不可用</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group Photo Tips -->
+            <div class="mt-6 bg-gradient-to-r from-teal-50 to-emerald-50 rounded-2xl p-6 border border-teal-100">
+                <h3 class="font-bold text-teal-800 mb-4 flex items-center gap-2">
+                    <i class="fas fa-users text-teal-600"></i>
+                    合影专项（快速出片保障）
+                </h3>
+                <div class="grid sm:grid-cols-3 gap-4 text-sm">
+                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                        <div class="font-semibold text-slate-800 mb-2">队列排列</div>
+                        <ul class="text-slate-600 space-y-1 text-xs">
+                            <li>• 前排呈弧形（防边缘变形）</li>
+                            <li>• 领导居中，大块头避边缘</li>
+                            <li>• 椅子仅坐前1/3（防瘫靠）</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                        <div class="font-semibold text-slate-800 mb-2">闭眼预防</div>
+                        <ul class="text-slate-600 space-y-1 text-xs">
+                            <li>• "闭眼-放松-3-2-1睁眼"口令</li>
+                            <li>• 连拍3-5张（保险系数）</li>
+                            <li>• 拍完立即放大检查眼部</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                        <div class="font-semibold text-slate-800 mb-2">技术参数</div>
+                        <ul class="text-slate-600 space-y-1 text-xs">
+                            <li>• 光圈f/8（确保前后排清晰）</li>
+                            <li>• 16-35mm（慎用广角边缘）</li>
+                            <li>• 焦点对在前排中间人物</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Delivery -->
+        <section id="delivery" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center text-white">
+                    <i class="fas fa-upload text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">后期与交付</h2>
+                    <p class="text-slate-500 text-sm">快速出片与职业规范</p>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Quick Process -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 card-hover">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fas fa-bolt text-yellow-500"></i>
+                        5分钟快速后期
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-indigo-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">筛选（2分钟）</div>
+                            <p class="text-slate-600">按流程文件夹分类，每环节精选3-5张（全景+特写组合）。</p>
+                        </div>
+                        <div class="p-3 bg-indigo-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">批量调整（2分钟）</div>
+                            <p class="text-slate-600">同步设置：色温校正、曝光+0.3~0.7、适度锐化+40、噪点消除+25。</p>
+                        </div>
+                        <div class="p-3 bg-indigo-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">导出（1分钟）</div>
+                            <p class="text-slate-600">JPG品质80，长边2048px（适合微信/邮件），sRGB色彩空间。</p>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-2 bg-red-50 rounded text-xs text-red-700">
+                        <i class="fas fa-exclamation-triangle mr-1"></i>
+                        严禁过度调色（HDR、重暗角、夸张滤镜），保持自然肤色
+                    </div>
+                </div>
+
+                <!-- Naming & Backup -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 card-hover">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fas fa-folder-open text-emerald-500"></i>
+                        文件管理与备份
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-emerald-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">命名规范</div>
+                            <p class="text-slate-600">日期_环节_序号，如：20250409_开幕式_01.jpg</p>
+                        </div>
+                        <div class="p-3 bg-emerald-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">双备份原则</div>
+                            <p class="text-slate-600">现场立即双备份（云存储+移动硬盘），防数据丢失。</p>
+                        </div>
+                        <div class="p-3 bg-emerald-50 rounded-lg">
+                            <div class="font-semibold text-slate-800 mb-1">交付形式</div>
+                            <p class="text-slate-600">网盘链接+文件夹说明，附简短拍摄说明供宣传使用。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ethics -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-6 text-white card-hover">
+                    <h3 class="font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-shield-alt text-red-400"></i>
+                        职业红线
+                    </h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-times text-red-400 mt-1"></i>
+                            <span>严禁拍摄机密材料（白板数据、桌面文件、屏幕内容）</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-times text-red-400 mt-1"></i>
+                            <span>严禁发布未授权VIP照片（需先审核再公开）</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-times text-red-400 mt-1"></i>
+                            <span>严禁保留/传播废片（闭眼、负面表情）</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-times text-red-400 mt-1"></i>
+                            <span>严禁私下售卖照片给非签约第三方</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-white/20 text-xs text-slate-400">
+                        废片应物理销毁或彻底擦除，不随意丢弃存储卡
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Card -->
+        <section class="bg-gradient-to-br from-sky-500 to-blue-600 rounded-3xl p-8 text-white shadow-xl">
+            <h2 class="text-2xl font-bold mb-6 text-center">核心口诀：PREP法则</h2>
+            <div class="grid sm:grid-cols-4 gap-4 text-center">
+                <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+                    <div class="text-3xl mb-2">📋</div>
+                    <div class="font-bold">Plan</div>
+                    <div class="text-xs text-blue-100 mt-1">提前1小时到场踩点</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+                    <div class="text-3xl mb-2">📸</div>
+                    <div class="font-bold">Record</div>
+                    <div class="text-xs text-blue-100 mt-1">按流程全景-中景-特写</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+                    <div class="text-3xl mb-2">⚡</div>
+                    <div class="font-bold">Emergency</div>
+                    <div class="text-xs text-blue-100 mt-1">双备份防设备故障</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+                    <div class="text-3xl mb-2">🚀</div>
+                    <div class="font-bold">Prompt</div>
+                    <div class="text-xs text-blue-100 mt-1">24小时内交付成片</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-20 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center text-slate-500 text-sm">
+            <p>会议与活动摄影实战指南 | 完整工作流程版</p>
+            <p class="mt-2 text-xs text-slate-400">平衡覆盖：准备、流程、景别、光线、人物、后期六大模块</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollBar').style.width = scrolled + '%';
+        });
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const offset = 100;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - offset;
+                window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
